@@ -1,0 +1,251 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg icici-navbar px-4">
+  <a class="navbar-brand" routerLink="/">
+    <img src="Images/logo3.png" alt="ICICI Bank" width="100" height="60" />
+  </a>
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav"
+    aria-controls="navbarNav"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" routerLink="/login">Login</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/register_customer">Register</a></li>
+       <li class="nav-item">
+        <a class="nav-link" routerLink="/LoanCalculator">EMI Calculator</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Registration Form -->
+<div class="container mt-5">
+  <mat-card class="p-4 icici-card mx-auto" style="max-width: 700px;">
+    <h2 class="mb-4 text-center text-icici">Customer Registration</h2>
+
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+
+      <!-- Mobile Number with Country Code -->
+     <div class="row mb-3">
+  <!-- Country Code -->
+  <div class="col-md-4 col-12">
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Country Code</mat-label>
+      <mat-select formControlName="countryCode">
+        <mat-option value="+91">+91 (IN)</mat-option>
+        <mat-option value="+1">+1 (US)</mat-option>
+        <mat-option value="+44">+44 (UK)</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  
+
+  <!-- Mobile Number -->
+  <div class="col-md-8 col-12">
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Mobile Number</mat-label>
+      <input
+        matInput
+        type="text"
+        formControlName="mobileNumber"
+        placeholder="Enter 10-digit number"
+        maxlength="10"
+      />
+      <mat-error *ngIf="registrationForm.get('mobileNumber')?.invalid && registrationForm.get('mobileNumber')?.touched">
+        Must be a valid 10-digit number.
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
+
+      <!-- Name and Email -->
+      <div class="row mb-3">
+         <div class="col-md-6">
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label>Name</mat-label>
+      <input matInput type="text" formControlName="name" />
+
+      <mat-error *ngIf="registrationForm.get('name')?.hasError('required') && registrationForm.get('name')?.touched">
+        Name is required.
+      </mat-error>
+
+      <mat-error *ngIf="registrationForm.get('name')?.hasError('pattern') && registrationForm.get('name')?.touched">
+        Name must be this format ex:Jhon.
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+
+
+        
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="emailId" />
+            <mat-error *ngIf="registrationForm.get('emailId')?.invalid && registrationForm.get('emailId')?.touched">
+              Must be a valid email address.
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Gender -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Gender</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option value="">Select gender</mat-option>
+              <mat-option value="Male">Male</mat-option>
+              <mat-option value="Female">Female</mat-option>
+              <mat-option value="Other">Other</mat-option>
+            </mat-select>
+            <mat-error *ngIf="registrationForm.get('gender')?.invalid && registrationForm.get('gender')?.touched">
+              Gender is required.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+
+      
+      </div>
+
+
+        <!--  Role  -->
+
+
+    
+ <!-- password -->
+
+
+ <div class="form-group position-relative">
+
+ <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Password</mat-label>
+    
+    <input matInput type="password" formControlName="password" placeholder="Enter password" id="password" />
+
+    <mat-icon matSuffix *ngIf="registrationForm.controls['password'].valid">check_circle</mat-icon>
+    <mat-icon matSuffix color="warn" *ngIf="registrationForm.controls['password'].invalid && registrationForm.controls['password'].touched">cancel</mat-icon>
+
+    <!-- <mat-hint align="end">
+      Password should be 7-20 characters, with uppercase, lowercase, number & special character.
+    </mat-hint> -->
+
+  </mat-form-field>
+
+
+
+
+ 
+            <span class="text-danger" 
+            *ngIf="registrationForm.controls['password'].invalid && registrationForm.controls['password'].touched">
+
+              <div class="col" [ngClass]="registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasSmallCase') ? 'text-danger' : 'text-success'">
+          <i id="temp" class="material-icons">{{ registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasSmallCase') ? 'cancel' : 'check_circle' }}</i>
+          Must contain at least 1 Letter in small case!
+          </div>
+
+
+           <div class="col" [ngClass]="registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasNumber') ? 'text-danger' : 'text-success'">
+          <i id="temp" class="material-icons">{{ registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasNumber') ? 'cancel' : 'check_circle' }}</i>
+          Must contain at least 1 number!
+          </div>
+
+
+          
+           <div class="col" [ngClass]="registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasCapitalCase') ? 'text-danger' : 'text-success'">
+          <i id="temp" class="material-icons">{{ registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasCapitalCase') ? 'cancel' : 'check_circle' }}</i>
+          Must contain at least 1 Capital letter!
+          </div>
+
+
+            <div class="col" [ngClass]="registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasSpecialCharacters') ? 'text-danger' : 'text-success'">
+          <i id="temp" class="material-icons">{{ registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('hasSpecialCharacters') ? 'cancel' : 'check_circle' }}</i>
+          Must contain at least 1 Special character!
+          </div>
+
+
+               <div class="col" [ngClass]="registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('minLength') ? 'text-danger' : 'text-success'">
+          <i id="temp" class="material-icons">{{ registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('minLength') ? 'cancel' : 'check_circle' }}</i>
+          Must be at least 7 characters!
+          </div>
+
+
+               <div class="col" [ngClass]="registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('maxLength') ? 'text-danger' : 'text-success'">
+          <i id="temp" class="material-icons">{{ registrationForm.controls['password'].hasError('required') || registrationForm.controls['password'].hasError('maxLength') ? 'cancel' : 'check_circle' }}</i>
+          Must be less than 20 characters!
+          </div>
+             Password should be in the format
+            </span>
+
+
+ </div>
+
+
+
+<div class="mb-3">
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Confirm Password</mat-label>
+    <input matInput
+           [type]="hideConfirmPassword ? 'password' : 'text'"
+           formControlName="confirmPassword"
+           placeholder="Re-enter your password"
+           id="confirmPassword" />
+
+    <button mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hideConfirmPassword = !hideConfirmPassword"
+            
+            [attr.aria-pressed]="!hideConfirmPassword">
+      <!-- <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon> -->
+    </button>
+  </mat-form-field>
+
+  <mat-error *ngIf="registrationForm.hasError('passwordMismatch') && registrationForm.get('confirmPassword')?.touched">
+    Passwords do not match.
+  </mat-error>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <!-- Address -->
+      <div class="mb-3">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Address</mat-label>
+          <textarea matInput rows="2" formControlName="address"></textarea>
+        </mat-form-field>
+      </div>
+
+      <!-- Submit -->
+      <div class="text-center">
+        <button mat-raised-button color="primary" type="submit" [disabled]="registrationForm.invalid">
+          Register
+        </button>
+      </div>
+
+    </form>
+  </mat-card>
+</div>

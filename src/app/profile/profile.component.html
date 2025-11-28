@@ -1,0 +1,38 @@
+<div class="container mt-5">
+  <mat-card class="p-4 profile-card">
+    <h2 class="mb-4 text-center text-primary">User Profile</h2>
+
+    <div *ngIf="loading" class="text-center my-5">
+      <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    </div>
+
+    <div *ngIf="error" class="alert alert-danger text-center">
+      {{ error }}
+    </div>
+
+    <div *ngIf="profile">
+      <table class="table table-bordered">
+        <tbody>
+          <tr>
+            <th>Name</th>
+            <td>{{ profile.name }}</td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td>{{ profile.emailId }}</td>
+          </tr>
+          <tr>
+            <th>Mobile Number</th>
+            <td>{{ profile.mobileNumber }}</td>
+          </tr>
+          <tr>
+            <th>Address</th>
+            <td>{{ profile.address }}</td>
+          </tr>
+          <!-- Add more fields as needed -->
+        </tbody>
+      </table>
+    </div>
+  </mat-card>
+</div>
+

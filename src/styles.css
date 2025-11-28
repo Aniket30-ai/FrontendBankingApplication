@@ -1,0 +1,32 @@
+/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+html,
+ /* body { height: 100%; } */
+/* body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; } */
+
+
+/* styles.css */
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  background-color: #f7f7f7;
+}
+
+.icici-theme {
+  background-color: #f57c00; /* Orange ICICI tone */
+  color: white;
+}
+
+.icici-navbar {
+  background-color: #b71c1c !important; /* Deep Maroon */
+}
+
+.icici-navbar .nav-link {
+  color: white !important;
+  font-weight: 500;
+}
+
+.icici-navbar .nav-link:hover {
+  text-decoration: underline;
+}
+

@@ -1,0 +1,32 @@
+/* styles.css */
+.card {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+.icici-card {
+  border-top: 4px solid #922c3e;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* .text-icici {
+  color: #922c3e;
+  font-weight: 600;
+} */
+
+
+.icici-navbar {
+   height: 100px;
+}
+
+.text-icici[_ngcontent-ng-c2951567587] {
+    color: #922c3e;
+    /* font-weight: bold; */
+    size: 10px;
+}
+
+
+
+

@@ -1,0 +1,14 @@
+
+<h2>Admin - Pending Credit Card Requests</h2>
+
+<p *ngIf="message" style="color: green;">{{ message }}</p>
+
+<div *ngIf="requests.length === 0">
+  <p>No pending requests.</p>
+</div>
+
+<div *ngFor="let req of requests">
+  <p><strong>User ID:</strong> {{ req.userId }}</p>
+  <button (click)="approve(req.id)">Approve</button>
+  <hr />
+</div>

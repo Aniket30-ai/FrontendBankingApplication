@@ -1,0 +1,12 @@
+.text-success {
+  color: green;
+}
+
+.text-danger {
+  color: green;
+}
+
+.status-icon {
+  font-weight: bold;
+  margin-right: 8px;
+}

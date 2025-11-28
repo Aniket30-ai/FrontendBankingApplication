@@ -1,0 +1,103 @@
+<div class="container mt-4">
+  <h4 class="mb-3 text-icici">Transaction Details</h4>
+
+
+
+
+  <!-- Text Filter -->
+  <mat-form-field appearance="outline" class="mb-3 me-3 w-30">
+    <mat-label>Search Transactions</mat-label>
+  
+    <input matInput (keyup)="applyFilter($event)" placeholder="Enter Transaction Id">
+
+
+  
+
+  </mat-form-field>
+
+
+  <!-- Date Filter -->
+  <mat-form-field appearance="outline" class="mb-3 me-3 w-30">
+    <mat-label>Filter by Date</mat-label>
+    <input matInput [matDatepicker]="picker" (dateChange)="applyDateFilter($event.value)" placeholder="Choose a date">
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-card class="p-3 icici-card shadow-sm">
+    <div class="table-responsive">
+
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+        <!-- Transaction ID -->
+        <ng-container matColumnDef="transactionId">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Transaction ID</th>
+          <td mat-cell *matCellDef="let t">{{ t.transactionId }}</td>
+        </ng-container>
+
+        <!-- Mode -->
+        <ng-container matColumnDef="modeOfTransaction">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Mode</th>
+          <td mat-cell *matCellDef="let t">{{ t.modeOfTransaction }}</td>
+        </ng-container>
+
+        <!-- Sender Account -->
+        <ng-container matColumnDef="senderAccountNumber">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Sender Account</th>
+          <td mat-cell *matCellDef="let t">{{ t.senderAccountNumber }}</td>
+        </ng-container>
+
+        <!-- Receiver Account -->
+        <ng-container matColumnDef="receivingAccountNumber">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Receiver Account</th>
+          <td mat-cell *matCellDef="let t">{{ t.receivingAccountNumber }}</td>
+        </ng-container>
+
+        <!-- Amount -->
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount</th>
+          <td mat-cell *matCellDef="let t">₹{{ t.amount | number:'1.2-2' }}</td>
+        </ng-container>
+
+        <!-- Remark -->
+        <ng-container matColumnDef="remark">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Remark</th>
+          <td mat-cell *matCellDef="let t">{{ t.remark }}</td>
+        </ng-container>
+
+        <!-- Transaction Time -->
+        <ng-container matColumnDef="transactionTime">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Time</th>
+          <td mat-cell *matCellDef="let t">{{ t.transactionTime | date:'short' }}</td>
+        </ng-container>
+
+        <!-- Table Headers & Rows -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" class="icici-header-row"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="icici-row"></tr>
+      </table>
+
+      <!-- No Records Message -->
+      <div *ngIf="dataSource?.filteredData?.length === 0" class="text-center mt-4 text-muted">
+        <p><strong>No records found.</strong></p>
+      </div>
+
+    </div>
+<form (submit)="onUpload($event)">
+  <input type="file" (change)="onFileSelected($event)" accept=".txt,.csv" />
+  <button type="submit" [disabled]="!selectedFile">Upload</button>
+
+<br>
+  <button mat-raised-button color="warn" (click)="downloadFailedTransactions()">
+  Download Failed Transactions CSV
+</button>
+</form>
+
+<div *ngIf="message">{{ message }}</div>
+    <!-- Paginator -->
+    <mat-paginator [pageSize]="10"
+                   [pageSizeOptions]="[5, 10, 25, 100]"
+                   showFirstLastButtons
+                   aria-label="Select page">
+    </mat-paginator>
+  </mat-card>
+</div>

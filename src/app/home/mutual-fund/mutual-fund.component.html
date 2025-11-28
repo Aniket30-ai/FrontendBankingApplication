@@ -1,0 +1,94 @@
+<!-- 
+
+<nav class="navbar navbar-expand-lg icici-navbar px-4">
+  <a class="navbar-brand" routerLink="/">
+    <img src="Images/logo3.png" alt="ICICI Bank" width="100" height="60" />
+  </a>
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-toggle="collapse"
+    data-target="#navbarNav"
+    aria-controls="navbarNav"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/login">Login</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/register_customer">Register</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/LoanCalculator">EMI Calculator</a>
+      </li>
+       <li class="nav-item">
+        <a class="nav-link" routerLink="/checkFunction">EMI Calculator</a>
+      </li> 
+    </ul>
+  </div>
+</nav> 
+
+<div class="carousel-wrapper">
+  
+  <igx-carousel #carousel [indicators]="false">
+    @for (slide of slides; track slide) {
+      <igx-slide>
+        <div class="slide-wrapper">
+          <igx-card>
+            <igx-card-header>
+              <h3 igxCardHeaderTitle>{{slide.heading}}</h3>
+            </igx-card-header>
+            <igx-card-content>
+              <p>{{slide.description}}</p>
+            </igx-card-content>
+            <igx-card-media>
+              <img [src]="slide.image">
+            </igx-card-media>
+            <igx-card-actions>
+              <a igxButton href="{{slide.link}}" target="_blank" rel="noopener" igxStart>visit page</a>
+            </igx-card-actions>
+          </igx-card>
+        </div>
+      </igx-slide>
+    }
+  </igx-carousel>
+</div> -->
+
+
+
+
+
+
+<div class="container mt-5">
+  <mat-card class="receipt-card mx-auto shadow border-icici" style="max-width: 480px;">
+    <mat-card-header>
+      <mat-icon color="primary" class="receipt-icon">check_circle</mat-icon>
+      <mat-card-title class="text-icici">Transaction Successful</mat-card-title>
+      <mat-card-subtitle>{{ transactionDate | date: 'medium' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="mb-3">
+        <h2 class="text-icici">₹ {{ amount | number:'1.2-2' }}</h2>
+        <p>Sent to <strong>{{ receiverName }}</strong></p>
+        <p class="text-muted">UPI ID: {{ receiverUpiId }}</p>
+      </div>
+
+      <div class="transaction-details mt-4">
+        <p><strong>Transaction ID:</strong> {{ transactionId }}</p>
+        <p><strong>Payment Mode:</strong> UPI QR Scan</p>
+        <p><strong>Status:</strong> <span class="text-success">Success</span></p>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions class="d-flex justify-content-center mt-4">
+      <button mat-raised-button color="primary" routerLink="/home">Back to Home</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

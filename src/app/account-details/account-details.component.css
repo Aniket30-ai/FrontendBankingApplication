@@ -1,0 +1,45 @@
+.text-icici {
+  color: #e60026; /* ICICI Red */
+  font-weight: 600;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.icici-card {
+  border-radius: 8px;
+  border: 1px solid #e60026;
+  background-color: #fff;
+}
+
+table.mat-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.icici-header-row {
+  background-color: #e60026;
+  color: white;
+  font-weight: 700;
+}
+
+.icici-row:hover {
+  background-color: #fce5e7;
+}
+
+.mat-header-cell, .mat-cell {
+  padding: 16px 12px;
+  border-bottom: none !important;
+  font-size: 0.95rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 576px) {
+  .mat-header-cell, .mat-cell {
+    padding: 12px 8px;
+    font-size: 0.85rem;
+  }
+}

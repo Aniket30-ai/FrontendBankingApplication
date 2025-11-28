@@ -1,0 +1,59 @@
+/* otp-verification.component.css */
+
+/* General Styling */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f4f7fa;
+}
+
+/* Card Styling */
+.otp-card {
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+/* OTP Field Styling */
+.otp-input-container {
+  margin-bottom: 20px;
+}
+
+.otp-field {
+  width: 60px;
+  margin: 5px 0;
+}
+
+input {
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+/* Button Styling */
+button {
+  width: 48%;
+  font-size: 1rem;
+  padding: 10px 0;
+}
+
+.mat-raised-button {
+  background-color: #1e66ff; /* ICICI Blue */
+  color: #ffffff;
+  border-radius: 5px;
+}
+
+.mat-button {
+  color: #ff7f20; /* ICICI Orange */
+}
+
+/* SnackBar Styling */
+.snack-success {
+  background-color: #4caf50;  /* Green color for success */
+  color: white;
+}
+
+.snack-error {
+  background-color: #f44336;  /* Red color for error */
+  color: white;
+}

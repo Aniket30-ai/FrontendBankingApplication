@@ -1,0 +1,261 @@
+<div class="container-fluid mt-3">
+  <div class="row">
+    <!-- Sidebar Column -->
+    <div class="col-md-3">
+      <mat-nav-list class="icici-sidebar bg-light p-3">
+        <!-- <h5 class="text-center text-danger mb-3">ICICI Payments</h5> -->
+
+        <mat-list-item
+          (click)="selectedPaymentMode = 'NEFT'"
+          [class.active-link]="selectedPaymentMode === 'NEFT'"
+          class="d-flex align-items-center sidebar-item mb-2"
+        >
+          <mat-icon>account_balance</mat-icon>
+          <span class="ms-2">Domestic Fund Transfer</span>
+        </mat-list-item>
+
+        <mat-divider></mat-divider>
+
+        <mat-list-item
+          (click)="selectedPaymentMode = 'UPI'"
+          [class.active-link]="selectedPaymentMode === 'UPI'"
+          class="d-flex align-items-center sidebar-item mt-2"
+        >
+          <mat-icon>qr_code</mat-icon>
+          <span class="ms-2">UPI Payment</span>
+        </mat-list-item>
+      </mat-nav-list>
+    </div>
+
+    <!-- Main Form Column -->
+    <div class="col-md-9">
+      <strong>Available Balance:</strong> ₹{{ balance | number:'1.2-2' }}
+       
+
+      <mat-card class="p-4 shadow-sm">
+
+        <!-- NEFT Form -->
+        <form *ngIf="selectedPaymentMode === 'NEFT' || selectedPaymentMode === 'FAST' || selectedPaymentMode === 'RTGS'" [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+          <!-- <h4 class="text-danger mb-3">Fast Payment (NEFT)</h4> -->
+          <div class="row">
+            <div class="col-md-6 pe-md-4">
+
+               
+              <mat-form-field appearance="fill" class="w-100 mb-3">
+            <mat-label>Mode of Transaction</mat-label>
+            <mat-select formControlName="modeOfTransaction" required (selectionChange)="onTransactionModeChange()">
+              <mat-option value="">Select</mat-option>
+               <mat-option value="FAST">Fast Payment</mat-option>
+                  <mat-option value="NEFT">NEFT</mat-option>
+                  <mat-option value="RTGS">RTGS</mat-option>
+              <mat-option value="UPI">UPI</mat-option>
+           
+             
+            </mat-select>
+
+            <mat-error *ngIf="transactionForm.get('modeOfTransaction')?.touched && transactionForm.get('modeOfTransaction')?.invalid">
+      Mode of transaction required.
+    </mat-error>
+
+          </mat-form-field>
+              <mat-form-field appearance="fill" class="w-100 mb-3">
+                <mat-label>Sender Account Number</mat-label>
+                <input matInput formControlName="senderAccountNumber" [readonly]="true" [disabled]="true" />
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="w-100 mb-3">
+                <mat-label>Bank Name</mat-label>
+                <mat-select formControlName="bankName" required>
+                  <mat-option value="">Select Bank</mat-option>
+                  
+                  <mat-option value="ICICI Bank">ICICI Bank</mat-option>
+                 
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-md-6 ps-md-4">
+              <mat-form-field appearance="fill" class="w-100 mb-3">
+                <mat-label>Receiving Account Number</mat-label>
+                <mat-select formControlName="receivingAccountNumber" required>
+                  <mat-option *ngFor="let b of beneficiaryAccounts" [value]="b.accountNumber">
+                    {{ b.accountNumber }} - {{ b.holderName }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+             <mat-form-field appearance="fill" class="w-100 mb-3">
+  <mat-label>Amount</mat-label>
+  <input matInput type="number" formControlName="amount" placeholder="₹" required />
+
+  <mat-error *ngIf="transactionForm.get('amount')?.hasError('required')">
+    Amount is required.
+  </mat-error>
+
+  <mat-error *ngIf="transactionForm.get('amount')?.hasError('max')">
+    Amount exceeds the limit for selected mode.
+  </mat-error>
+
+  <mat-error *ngIf="transactionForm.get('amount')?.hasError('min')">
+    Amount must be greater than ₹2,00,000 for RTGS.
+  </mat-error>
+</mat-form-field>
+
+              <mat-form-field appearance="fill" class="w-100 mb-3">
+                <mat-label>Remark</mat-label>
+                <input matInput formControlName="remark" />
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button
+              mat-raised-button
+              color="primary"
+              class="w-100"
+              type="submit"
+              [disabled]="transactionForm.invalid"
+            >
+              Submit NEFT Transaction
+            </button>
+          </div>
+          <div *ngIf="successMessage" class="alert alert-success mt-3">
+            {{ successMessage }}
+          </div>
+          <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+            {{ errorMessage }}
+          </div>
+        </form>
+
+        <!-- UPI Form -->
+        <form *ngIf="selectedPaymentMode === 'UPI'" [formGroup]="upiForm" novalidate>
+          <!-- <h4 class="text-danger mb-3">UPI Payment</h4> -->
+
+          <mat-radio-group formControlName="upiPaymentOption" class="d-flex flex-row gap-4 mb-3">
+            <mat-radio-button value="direct">Direct UPI ID</mat-radio-button>
+            <mat-radio-button value="upload">Upload QR</mat-radio-button>
+             <mat-radio-button value="scan">Scan QR</mat-radio-button>
+          </mat-radio-group>
+
+          <!-- Direct UPI ID -->
+          <div *ngIf="upiForm.get('upiPaymentOption')?.value === 'direct'" class="mb-3">
+            <!-- You can add extra fields or instructions here if needed -->
+          </div>
+
+          <!-- Upload QR -->
+          <div *ngIf="upiForm.get('upiPaymentOption')?.value === 'upload'" class="mb-3">
+            <input
+              type="file"
+              accept="image/*"
+              (change)="onQrCodeUpload($event)"
+              class="form-control mb-2"
+            />
+            <img
+              *ngIf="qrCodePreview"
+              [src]="qrCodePreview"
+              alt="QR Preview"
+              class="img-thumbnail"
+              style="max-width: 200px;"
+            />
+          </div>
+
+
+  <!-- 📷 Scan QR Section -->
+<!-- 📷 QR Scanner -->
+<div 
+  *ngIf="upiForm.get('upiPaymentOption')?.value === 'scan' && !qrScanned" 
+  class="mb-3 position-relative scan-container"
+>
+  <zxing-scanner
+    [formats]="formatsEnabled"
+    [device]="selectedDevice"
+    (scanSuccess)="onScanSuccess($event)"
+    (camerasFound)="onCamerasFound($event)"
+    (permissionResponse)="onPermissionResponse($event)"
+    class="qr-scanner"
+  ></zxing-scanner>
+
+  <!-- Overlay Frame -->
+  <div class="scan-frame-overlay">
+    <div class="frame-box">
+      <div class="laser"></div>
+    </div>
+    <p class="scan-instruction">Align the QR code within the frame</p>
+  </div>
+</div>
+
+<!-- ✅ UPI Input Fields (Show if not scanning or scan is done) -->
+<div *ngIf="upiForm.get('upiPaymentOption')?.value !== 'scan' || qrScanned">
+
+  <div class="d-flex gap-3">
+    <mat-form-field appearance="fill" class="flex-grow-1">
+      <mat-label>Receiver UPI ID</mat-label>
+      <input matInput formControlName="reciverUpiId" placeholder="abc@icici" required />
+      <mat-error *ngIf="upiForm.get('reciverUpiId')?.invalid && upiForm.get('reciverUpiId')?.touched">
+        Receiver UPI ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="flex-grow-1">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="receiverName" placeholder="Receiver Name" required />
+      <mat-error *ngIf="upiForm.get('receiverName')?.invalid && upiForm.get('receiverName')?.touched">
+        Receiver name is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="fill" class="w-100 mb-3">
+    <mat-label>Sender UPI ID</mat-label>
+    <input matInput formControlName="senderUpiId" placeholder="abc@icici" [readonly]="true" [disabled]="true" />
+    <mat-error *ngIf="upiForm.get('senderUpiId')?.invalid && upiForm.get('senderUpiId')?.touched">
+      Sender UPI ID is required
+    </mat-error>
+  </mat-form-field>
+
+  <div class="d-flex gap-3">
+    <mat-form-field appearance="fill" class="flex-grow-1">
+      <mat-label>Amount</mat-label>
+      <input matInput type="number" formControlName="amount" placeholder="₹" required />
+      <mat-error *ngIf="upiForm.get('amount')?.invalid && upiForm.get('amount')?.touched">
+        Please enter a valid amount greater than zero
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="flex-grow-1">
+      <mat-label>Remark</mat-label>
+      <input matInput formControlName="remark" />
+    </mat-form-field>
+  </div>
+
+  <div class="text-center mt-3">
+    <button
+      mat-raised-button
+      color="primary"
+      class="w-100"
+      type="submit"
+      (click)="onUpiSubmit()"
+      [disabled]="upiForm.invalid"
+    >
+      Submit UPI Payment
+    </button>
+  </div>
+
+</div>
+
+
+
+<!-- Transaction Receipt -->
+
+
+          
+          <div *ngIf="successMessage" class="alert alert-success mt-3">
+            {{ successMessage }}
+          </div>
+          <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+            {{ errorMessage }}
+          </div>
+        </form>
+
+      </mat-card>
+    </div>
+  </div>
+</div>

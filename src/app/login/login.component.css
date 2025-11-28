@@ -1,0 +1,32 @@
+.login-card {
+  border-radius: 10px;
+  background-color: #f8f9fa;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+.icici-card {
+  border: 1px solid #922c3e;
+  border-radius: 8px;
+}
+
+.text-icici {
+  color: #922c3e;
+  font-weight: bold;
+}
+
+.icici-navbar {
+   height: 100px;
+}
+
+
+
+body {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Helvetica, Arial, sans-serif; 
+}
+
+
+
+

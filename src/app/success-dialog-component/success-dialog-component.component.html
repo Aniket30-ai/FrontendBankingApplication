@@ -1,0 +1,10 @@
+<div class="text-center p-4">
+  <h3 [ngClass]="data.success ? 'text-success' : 'text-success'">
+    <span class="status-icon">{{ data.success ? '✔' : '✔' }}</span>
+    {{ data.title }}
+  </h3>
+  
+  <p>{{ data.message }}</p>
+
+  <button mat-raised-button color="primary" (click)="goToLogin()">OK</button>
+</div>

@@ -1,0 +1,99 @@
+
+.card {
+  border-radius: 0.75rem;
+}
+
+h5 mat-icon {
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+
+
+
+.iframe-container {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+
+
+
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.icici-marquee-card {
+  background-color: #fff0f2;
+  border-left: 5px solid #922c3e;
+  border-right: 5px solid #922c3e;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+.icici-marquee-text {
+  white-space: nowrap;
+  display: inline-block;
+  animation: icici-scroll 15s linear infinite;
+  color: #922c3e;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+@keyframes icici-scroll {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+
+
+
+
+.text-icici {
+  color: #922c3e;
+}
+.bg-icici {
+  background-color: #922c3e;
+}
+.border-icici {
+  border-left: 4px solid #ec6512;
+}
+
+
+
+
+.icici-navbar {
+   height: 100px;
+}
+
+
+

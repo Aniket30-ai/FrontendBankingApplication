@@ -1,0 +1,296 @@
+
+
+<div class="container mt-4">
+  <div class="row">
+    <!-- Sidebar Navigation -->
+    <div class="col-md-3 mb-4 sidebar">
+      <mat-nav-list class="icici-sidebar">
+  <mat-list-item
+    class="cursor-pointer"
+    (click)="setSection('userProfile')"
+    [class.active]="activeSection === 'userProfile'"
+  >
+    👤 Profile Details
+  </mat-list-item>
+
+ <mat-list-item
+  class="cursor-pointer"
+  (click)="setActiveSection('bankDetails')"
+  [class.active]="activeSection === 'bankDetails'">
+  🏦 Bank Details
+</mat-list-item>
+
+  <mat-list-item
+    class="cursor-pointer"
+    (click)="setSection('updateProfile')"
+    [class.active]="activeSection === 'updateProfile'"
+  >
+    ✏️ Update Profile
+  </mat-list-item>
+
+     <mat-list-item (click)="setSection('beneficiaries')" class="cursor-pointer" [class.active]="activeSection === 'beneficiaries'">
+          📬 Manage Beneficiaries
+        </mat-list-item>
+</mat-nav-list>
+    </div>
+
+    <!-- Content Area -->
+    <div class="col-md-9">
+      <mat-card class="p-4 shadow-sm icici-card">
+
+        <!-- User Profile -->
+       <div *ngIf="activeSection === 'userProfile'">
+  <mat-card class="p-4 icici-card shadow-sm">
+    <h4 class="text-icici mb-4">Profile Details</h4>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="text-center my-4">
+      <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+
+    <!-- Profile Details -->
+    <div *ngIf="!loading && !error && profile">
+      <div class="row mb-2">
+        <div class="col-md-4 fw-bold">Name:</div>
+        <div class="col-md-8">{{ profile.name }}</div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-4 fw-bold">Email:</div>
+        <div class="col-md-8">{{ profile.emailId }}</div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-4 fw-bold">Mobile:</div>
+        <div class="col-md-8">{{ profile.mobileNumber }}</div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-4 fw-bold">Address:</div>
+        <div class="col-md-8">{{ profile.address }}</div>
+      </div>
+    </div>
+  </mat-card>
+</div>
+
+
+
+<ng-template #pendingStatus>
+  <mat-card class="icici-card pending-card">
+    <div class="pending-container">
+      <mat-icon class="pending-icon">hourglass_empty</mat-icon>
+      <h3>Your Bank Account Request is Pending</h3>
+      <p>Please wait until the admin approves your account.</p>
+    </div>
+  </mat-card>
+</ng-template>
+        <!-- Bank Details -->
+
+<div *ngIf="activeSection === 'bankDetails'">
+  <h4 class="text-icici mb-3">Bank Details</h4>
+
+  <!-- Loader -->
+  <div *ngIf="bankLoading" class="bank-details-container">
+    <mat-progress-spinner diameter="40" mode="indeterminate"></mat-progress-spinner>
+  </div>
+
+  <!-- Case 1: Bank Exists -->
+  <div *ngIf="!bankLoading && bankData; else checkStatus" class="bank-details-container">
+
+    <div class="bank-info">
+      <p><strong>Account Number:</strong> {{ bankData.accountNumber }}</p>
+      <p><strong>Bank Name:</strong> {{ bankData.bankName }}</p>
+      <p><strong>IFSC Code:</strong> {{ bankData.ifscCode }}</p>
+      <p><strong>Account Type:</strong> {{ bankData.accountType }}</p>
+      <p><strong>Balance:</strong> ₹{{ bankData.balance }}</p>
+      <p><strong>UPI ID:</strong> {{ upiId }}</p>
+    </div>
+
+    <div class="qr-code-section" *ngIf="qrCodeUrl; else loading">
+      <img [src]="qrCodeUrl" alt="UPI QR Code" class="qr-image" />
+      <button (click)="downloadQrCode()" class="download-btn">Download QR Code</button>
+    </div>
+
+  </div>
+
+  <ng-template #checkStatus>
+
+    <!-- Case 2: Account Request Pending -->
+    <ng-container *ngIf="accountStatus?.status === 'PENDING'; else noBank">
+      <ng-container *ngTemplateOutlet="pendingStatus"></ng-container>
+    </ng-container>
+
+  </ng-template>
+
+  <!-- Case 3: No Account Found -->
+  <ng-template #noBank>
+    <mat-card class="icici-card">
+      <div class="no-bank-container">
+        <mat-icon class="warn-icon">account_balance</mat-icon>
+        <h3>No Bank Account Found</h3>
+        <p>Please choose an account type to create a new bank account.</p>
+
+        <mat-radio-group class="account-type-group" [(ngModel)]="selectedAccountType">
+          <mat-radio-button value="Saving">Saving Account</mat-radio-button>
+          <mat-radio-button value="Current">Current Account</mat-radio-button>
+        </mat-radio-group>
+
+        <button mat-raised-button color="primary" class="icici-btn"
+                [disabled]="!selectedAccountType"
+                (click)="requestBankAccount()">
+          <mat-icon>add_circle</mat-icon>
+          Create {{ selectedAccountType || '' }} Account
+        </button>
+      </div>
+    </mat-card>
+  </ng-template>
+
+  <ng-template #loading>
+    <p>Loading QR Code...</p>
+  </ng-template>
+</div>
+
+        <!-- Update Profile Form -->
+    <div *ngIf="activeSection === 'updateProfile'">
+  <h4 class="text-icici mb-3">Update Profile</h4>
+  <form [formGroup]="updateForm" (ngSubmit)="onUpdate()">
+
+    <mat-form-field appearance="fill" class="w-100 mb-3">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100 mb-3">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100 mb-3">
+      <mat-label>Mobile</mat-label>
+      <input matInput formControlName="mobile" type="tel" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-100 mb-3">
+      <mat-label>Address</mat-label>
+      <textarea matInput formControlName="address" rows="3"></textarea>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="updateForm.invalid">
+      Update Profile
+    </button>
+
+    <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+  </form>
+</div>
+
+
+
+
+
+
+
+<div *ngIf="activeSection === 'beneficiaries'">
+          <h4 class="text-icici mb-3">Manage Beneficiaries</h4>
+
+          <!-- Add Beneficiary Form -->
+          <form (ngSubmit)="addBeneficiary()">
+            <div class="row">
+              <div class="col-md-5">
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>Account Number</mat-label>
+                  <input matInput [(ngModel)]="newBeneficiary.bankAccount.accountNumber" name="accountNumber" required />
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-5">
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>Account Holder Name</mat-label>
+                  <input matInput [(ngModel)]="newBeneficiary.accountHolderName" name="accountHolderName" required />
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-2 text-end">
+                <button mat-raised-button color="primary" type="submit" style="margin-top: 8px;">
+                  Add
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div *ngIf="addSuccess" class="alert alert-success mt-2">
+            Beneficiary added successfully!
+          </div>
+
+
+
+      
+<mat-card class="p-3 mt-4 icici-card shadow-sm">
+  <h5 class="mb-3">List of Beneficiaries</h5>
+
+  <table *ngIf="beneficiaryAccounts.length > 0; else noBeneficiaries" mat-table [dataSource]="beneficiaryAccounts" class="mat-elevation-z1 w-100">
+
+    <!-- ID Column -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> ID </th>
+      <td mat-cell *matCellDef="let b"> {{ b.id }} </td>
+    </ng-container>
+
+    <!-- Account Number Column -->
+    <ng-container matColumnDef="accountNumber">
+      <th mat-header-cell *matHeaderCellDef> Account Number </th>
+      <td mat-cell *matCellDef="let b"> {{ b.accountNumber }} </td>
+    </ng-container>
+
+    <!-- Holder Name Column -->
+    <ng-container matColumnDef="holderName">
+      <th mat-header-cell *matHeaderCellDef> Holder Name </th>
+      <td mat-cell *matCellDef="let b"> {{ b.holderName }} </td>
+    </ng-container>
+
+    <!-- Bank Name Column -->
+    <ng-container matColumnDef="bankName">
+      <th mat-header-cell *matHeaderCellDef> Bank </th>
+      <td mat-cell *matCellDef="let b"> {{ b.bankName }} </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let b">
+        <button mat-icon-button color="warn" (click)="confirmSaveChanges(b.id)">
+          <mat-icon>close</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- Header and Row Declarations -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <!-- No Beneficiaries Template -->
+  <ng-template #noBeneficiaries>
+    <p class="text-muted">No beneficiaries added yet.</p>
+  </ng-template>
+</mat-card>
+
+
+          
+
+    </div>
+
+
+
+      </mat-card>
+      
+
+    
+  </div>
+</div>
+

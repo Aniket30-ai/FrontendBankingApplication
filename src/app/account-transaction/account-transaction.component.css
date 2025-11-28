@@ -1,0 +1,151 @@
+.container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-icici {
+  color: #e60026; /* ICICI red */
+  font-weight: 600;
+}
+
+.icici-card {
+  border-radius: 8px;
+  background-color: #fff;
+  border: 1px solid #e60026;
+}
+
+/* Material Table Styles */
+table.mat-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.icici-header-row {
+  background-color: #e60026; /* ICICI red */
+  color: white;
+  font-weight: 700;
+}
+
+.icici-row:hover {
+  background-color: #fce5e7; /* light ICICI red hover */
+}
+
+.mat-header-cell, .mat-cell {
+  padding: 16px 12px;
+  font-size: 0.95rem;
+  border-bottom: none !important;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .mat-header-cell, .mat-cell {
+    padding: 12px 8px;
+    font-size: 0.85rem;
+  }
+}
+
+
+
+.credit {
+  color: green;
+  font-weight: bold;
+}
+
+.debit {
+  color: red;
+  font-weight: bold;
+}
+
+
+
+
+.icici-form-field.mat-form-field .mat-form-field-outline {
+  border-color: #F99D27; /* ICICI Deep Saffron */
+}
+
+.icici-form-field .mat-form-field-outline-start, 
+.icici-form-field .mat-form-field-outline-end {
+  border-color: #F99D27;
+}
+
+.icici-form-field .mat-form-field-label {
+  color: #005B75; /* Blue Sapphire for contrast */
+}
+
+.icici-button {
+  background-color: #F99D27;
+  color: white;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 12px 20px;
+  transition: background-color 0.3s ease;
+}
+
+.icici-button:hover {
+  background-color: #D48A1E; /* Slightly darker on hover */
+}
+
+
+
+.icici-theme {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+button.icici-btn {
+  background-color: #b71c1c !important;
+  color: #fff !important;
+  font-weight: 500;
+}
+
+button.icici-btn:hover {
+  background-color: #a31515 !important;
+}
+
+
+
+
+
+
+/* ICICI Primary Red Button */
+.icici-btn {
+  background-color: #b71c1c !important; /* ICICI red */
+  color: #fff !important;
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 10px 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* Hover / Focus */
+.icici-btn:hover,
+.icici-btn:focus {
+  background-color: #a31515 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(183, 28, 28, 0.3);
+}
+
+/* Add click animation */
+.icici-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(183, 28, 28, 0.2);
+}
+
+/* Make Material icon match color theme */
+.icici-btn mat-icon {
+  color: #fff !important;
+  vertical-align: middle;
+  font-size: 20px;
+}
+

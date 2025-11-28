@@ -1,0 +1,68 @@
+<h2>Apply for Credit Card</h2>
+
+<input [(ngModel)]="accountNumber" type="number" placeholder="Enter Account Number" />
+<button (click)="applyCreditCard()">Apply</button>
+
+<p *ngIf="message">{{ message }}</p>
+
+
+
+
+
+<h2>Check Credit Card Status</h2>
+
+<input [(ngModel)]="accountNumber" placeholder="Enter your User ID" />
+<button (click)="checkStatus()">Check Status</button>
+
+<p *ngIf="message" style="color: red;">{{ message }}</p>
+
+<div *ngIf="request">
+  <p>Status: {{ request.status }}</p>
+
+  <div *ngIf="request.status === 'APPROVED'">
+    <p><strong>Card Number:</strong> {{ request.cardNumber }}</p>
+    <p><strong>Expiry:</strong> {{ request.cardExpiry }}</p>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div>
+  <label>User ID:
+    <input type="number" [(ngModel)]="userId2" />
+  </label>
+  <button (click)="fetchCard()">Show Credit Card</button>
+</div>
+
+<div *ngIf="card" style="width: 350px; margin-top: 20px; background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 20px; border-radius: 15px;">
+  <h3>{{ card.bankName }}</h3>
+  <div style="margin-top: 30px;">
+    <div style="font-size: 1.2em; letter-spacing: 2px;">{{ maskedCardNumber }}</div>
+    <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+      <div>
+        <div style="font-size: 0.8em;">Card Holder</div>
+        <div style="font-weight: bold;">{{ card.cardHolder }}</div>
+      </div>
+      <div>
+        <div style="font-size: 0.8em;">Expires</div>
+        <div style="font-weight: bold;">{{ card.expiry }}</div>
+      </div>
+      <div>
+        <div style="font-size: 0.8em;">CVV</div>
+        <div style="font-weight: bold;">{{ maskedCvv }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="errorMessage" style="color: red; margin-top: 20px;">
+  {{ errorMessage }}
+</div>
+
+
+
+

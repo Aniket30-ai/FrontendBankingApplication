@@ -1,0 +1,93 @@
+<nav class="navbar bg-light px-3">
+  <span class="navbar-brand">Bank App</span>
+  <div class="ms-auto d-flex align-items-center">
+    <mat-icon color="primary">account_circle</mat-icon>
+    <span class="ms-2">{{ profileName }}</span>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <!-- Top Row: Dashboard title and Logout -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- <h2 class="text-primary">Bank Dashboard</h2> -->
+    <button class="btn btn-danger" (click)="logout()">
+      <mat-icon>logout</mat-icon> Logout
+    </button>
+  </div>
+
+
+<div class="container my-4">
+
+  <!-- <h2 class="mb-4 text-primary">Bank Dashboard</h2> -->
+
+  <div class="row">
+    <!-- Account Summary -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">
+            <mat-icon color="primary">account_balance</mat-icon>
+            Account Summary
+          </h5>
+          <p class="card-text">
+            <strong>Balance:</strong> $12,345.67<br />
+            <strong>Account Number:</strong> 1234 5678 9012 3456
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">
+            <mat-icon color="primary">receipt_long</mat-icon>
+            Recent Transactions
+          </h5>
+          <table class="table table-hover">
+            <thead class="thead-light">
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th class="text-end">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let txn of transactions">
+                <td>{{ txn.date }}</td>
+                <td>{{ txn.description }}</td>
+                <td class="text-end" [ngClass]="{'text-success': txn.amount > 0, 'text-danger': txn.amount < 0}">
+                  {{ txn.amount | currency }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <h5>
+        <mat-icon color="primary">flash_on</mat-icon>
+        Quick Actions
+      </h5>
+      <div class="btn-group" role="group" aria-label="Quick actions">
+        <button type="button" class="btn btn-primary" [routerLink]="['/fund_transfer']">
+          <mat-icon>send</mat-icon> Transfer Money
+        </button>
+        <button type="button" class="btn btn-secondary">
+          <mat-icon>payments</mat-icon> Pay Bills
+        </button>
+        <button type="button" class="btn btn-info text-white">
+          <mat-icon>account_circle</mat-icon> Profile
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

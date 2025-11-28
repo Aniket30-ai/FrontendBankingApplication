@@ -1,0 +1,68 @@
+
+.icici-navbar {
+  background-color: #922c3e; /* ICICI maroon */
+  color: white;
+  padding: 0 16px;
+  font-weight: 500;
+   height: 100px;
+
+}
+
+.icici-navbar1 {
+  /* ICICI maroon */
+  color: white;
+  padding: 0 16px;
+  font-weight: 500;
+   
+
+}
+.brand-title {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+}
+
+.logo {
+  height: 40px;
+  margin-right: 8px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+a.nav-link {
+  color: white;
+  margin-left: 12px;
+  text-decoration: none;
+}
+
+a.nav-link:hover {
+  text-decoration: underline;
+}
+
+
+
+
+::ng-deep .mat-menu-panel.custom-menu {
+  border-radius: 8px;
+  padding: 0;
+  background-color: #fff;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .mat-menu-item {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+::ng-deep .mat-menu-item:hover {
+  background-color: #f6f6f6;
+}
+
+
+span.text-primary {
+    --bs-text-opacity: 1;
+    color: white;
+}

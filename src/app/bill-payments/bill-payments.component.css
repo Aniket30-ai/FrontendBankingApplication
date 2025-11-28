@@ -1,0 +1,74 @@
+.bill-payment-card {
+  background-color: #f7f7f7;
+  border-left: 5px solid #ec1c24;
+
+  h2 {
+    color: #ec1c24;
+  }
+
+  .mat-form-field {
+    margin-bottom: 16px;
+  }
+
+  button {
+    background-color: #ec1c24;
+    color: white;
+
+    &:hover {
+      background-color: #c61a1f;
+    }
+  }
+}
+
+
+
+.d-flex {
+  display: flex;
+}
+
+.bill-type-nav {
+  width: 180px;
+  /* border-right: 2px solid #ec1c24; */
+  padding-right: 0;
+}
+
+.mat-list-item {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #555;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+
+  &.active {
+    background-color: #ec1c24;
+    color: white;
+    border-left-color: #a71518;
+    font-weight: 700;
+  }
+
+  &:hover {
+    background-color: #fce4e4;
+    cursor: pointer;
+  }
+}
+
+.form-section {
+  padding-left: 20px;
+}
+
+.bill-form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+button {
+  background-color: #ec1c24;
+  color: white;
+  margin-top: 12px;
+
+  &:hover {
+    background-color: #a71518;
+  }
+}

@@ -1,0 +1,68 @@
+
+
+      <mat-card class="p-3 icici-card shadow-sm">
+    <div class="table-responsive">
+
+      <table mat-table [dataSource]="accountRequest" matSort class="mat-elevation-z8">
+        <!-- Columns like applicantName, loanType, amount, etc. -->
+    <ng-container matColumnDef="accountId">
+      <th mat-header-cell *matHeaderCellDef>Sr. No</th>
+      <td mat-cell *matCellDef="let account">{{ account.accountId }}</td>
+    </ng-container>
+    <!-- Columns like applicantName, loanType, amount, etc. -->
+    <ng-container matColumnDef="applicantName">
+      <th mat-header-cell *matHeaderCellDef>Applicant</th>
+      <td mat-cell *matCellDef="let account">{{ account.applicantName }}</td>
+    </ng-container>
+
+  
+
+    <ng-container matColumnDef="accountType">
+      <th mat-header-cell *matHeaderCellDef>Type</th>
+      <td mat-cell *matCellDef="let account">{{ account.accountType }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="mobileNumber">
+      <th mat-header-cell *matHeaderCellDef>Mobile Number</th>
+      <td mat-cell *matCellDef="let account">{{ account.mobileNumber }}</td>
+    </ng-container>
+
+    <!-- <ng-container matColumnDef="mobileNumber">
+      <th mat-header-cell *matHeaderCellDef>Mobile Number</th>
+      <td mat-cell *matCellDef="let account">{{ account.mobileNumber }}</td>
+    </ng-container> -->
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let account">{{ account.status }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let account">
+        <button mat-button color="primary" (click)="saveConfirmation(account.accountId)">Approve</button>
+        <button mat-button color="warn" (click)="rejectAccounts(account.accountId)">Reject</button>
+      </td>
+    </ng-container>
+<!-- <tr mat-header-row *matHeaderRowDef="displayedColumns" class="icici-header-row"></tr> -->
+        <!-- <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="icici-row"></tr> -->
+    <tr mat-header-row *matHeaderRowDef="['accountId','applicantName','mobileNumber', 'accountType', 'status', 'actions'] " class="icici-header-row"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['accountId','applicantName','mobileNumber', 'accountType', 'status', 'actions'];" class="icici-row"></tr>
+  </table>
+
+
+
+<div *ngIf="accountRequest.length === 0" class="text-center mt-4 text-muted">
+        <p><strong>No records found.</strong></p>
+      </div>
+    
+
+       <!-- Paginator -->
+    <mat-paginator [pageSize]="10"
+                   [pageSizeOptions]="[5, 10, 25, 100]"
+                   showFirstLastButtons
+                   aria-label="Select page">
+    </mat-paginator>
+
+</div>
+

@@ -1,0 +1,325 @@
+<div class="container mt-4">
+  <div class="row">
+    <!-- Sidebar Navigation -->
+    <nav class="col-md-3 mb-4">
+      <mat-nav-list>
+        <mat-list-item
+          (click)="setSection('create')"
+          class="cursor-pointer"
+          [class.active]="activeSection === 'create'"
+        >
+          🏦 Create Account
+        </mat-list-item>
+        <mat-list-item
+          (click)="setSection('update')"
+          class="cursor-pointer"
+          [class.active]="activeSection === 'update'"
+        >
+          ✏️ Update Account
+        </mat-list-item>
+        <mat-list-item
+          (click)="setSection('get')"
+          class="cursor-pointer"
+          [class.active]="activeSection === 'get'"
+        >
+          📋 Get Account
+        </mat-list-item>
+        <mat-list-item
+          (click)="setActiveSection('delete')"
+          class="cursor-pointer"
+          [class.active]="activeSection === 'delete'"
+        >
+          ❌ Delete Account
+        </mat-list-item>
+      </mat-nav-list>
+
+
+    
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="col-md-9">
+      <!-- CREATE ACCOUNT -->
+      <section *ngIf="activeSection === 'create'">
+        <mat-card class="p-4 shadow icici-card">
+          <h4 class="text-center text-icici mb-4">Create Bank Account</h4>
+
+          <form [formGroup]="accountForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <!-- Left Section -->
+              <div class="col-md-6 pe-md-4">
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>Account Type</mat-label>
+                  <mat-select formControlName="accountType">
+                    <mat-option value="">-Select-</mat-option>
+                    <mat-option value="SAVING">SAVING</mat-option>
+                    <mat-option value="CURRENT">CURRENT</mat-option>
+                  </mat-select>
+
+                  <mat-error *ngIf="accountForm.get('accountType')?.touched && accountForm.get('accountType')?.invalid">
+      Account Type is required.
+    </mat-error>
+ <mat-error *ngIf="accountForm.get('accountType')?.hasError('pattern') && accountForm.get('accountType')?.touched">
+       Invalid Account Type !
+      </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>Balance</mat-label>
+                  <input
+                    matInput
+                    type="number"
+                    formControlName="balance"
+                    placeholder="Enter balance"
+                  />
+
+
+                   <mat-error *ngIf="accountForm.get('balance')?.touched && accountForm.get('balance')?.invalid">
+      Balance is required.
+    </mat-error>
+ <mat-error *ngIf="accountForm.get('balance')?.hasError('min') || accountForm.get('balance')?.hasError('pattern') && accountForm.get('balance')?.touched" >
+       Invalid Balance!
+      </mat-error>
+                </mat-form-field>
+
+                <br>
+
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>Aadhaar Number</mat-label>
+                  <input
+                    matInput
+                    type="tel"
+                    formControlName="adharCard"
+                    placeholder="Enter Aadhaar Number"
+                  />
+
+
+
+                   <mat-error *ngIf="accountForm.get('adharCard')?.touched && accountForm.get('adharCard')?.invalid">
+      Adhar Number is required.
+    </mat-error>
+ <mat-error *ngIf="accountForm.get('adharCard')?.hasError('pattern') && accountForm.get('adharCard')?.touched">
+       Adhar Number should be this format ex:2312 1232 9091 !
+      </mat-error>
+                </mat-form-field>
+                <br>
+                <br>
+                
+
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>Date of Birth</mat-label>
+                  <input
+                    matInput
+                    [matDatepicker]="dobPicker"
+                    formControlName="dateOfBirth"
+                    placeholder="Select Date of Birth"
+                     [max]="today"
+                  />
+                  <mat-datepicker-toggle
+                    matSuffix
+                    [for]="dobPicker"
+                  ></mat-datepicker-toggle>
+                  <mat-datepicker #dobPicker></mat-datepicker>
+
+                   <mat-error *ngIf="accountForm.get('dateOfBirth')?.touched && accountForm.get('dateOfBirth')?.invalid">
+      Date of Birth is required.
+    </mat-error>
+
+                </mat-form-field>
+              </div>
+
+              <!-- Right Section -->
+              <div class="col-md-6 ps-md-4">
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>PAN Card</mat-label>
+                  <input
+                    matInput
+                    type="text"
+                    formControlName="panCard"
+                    placeholder="Enter PAN Card"
+                  />
+
+                   <mat-error *ngIf="accountForm.get('panCard')?.touched && accountForm.get('panCard')?.invalid">
+      Pan card number is required.
+    </mat-error>
+ <mat-error *ngIf="accountForm.get('panCard')?.hasError('pattern') && accountForm.get('panCard')?.touched">
+      Number Should be This format ex:GJAWS1238Q
+      </mat-error>
+                </mat-form-field>
+
+
+                <br>
+                
+
+                <mat-form-field appearance="fill" class="w-100 mb-3">
+                  <mat-label>Account Status</mat-label>
+                  <mat-select formControlName="accountStatus">
+                    <mat-option value="">-Select-</mat-option>
+                    <mat-option value="ACTIVE">ACTIVE</mat-option>
+                    <mat-option value="IN_ACTIVE">IN_ACTIVE</mat-option>
+                  </mat-select>
+
+                   <mat-error *ngIf="accountForm.get('accountStatus')?.touched && accountForm.get('accountStatus')?.invalid">
+      Account Status is required.
+    </mat-error>
+ 
+                </mat-form-field>
+
+                <div [formGroup]="accountForm.get('customerDto')">
+                  <mat-form-field appearance="fill" class="w-100 mb-3">
+                    <mat-label>Customer Mobile Number</mat-label>
+                    <input
+                      matInput
+                      type="text"
+                      formControlName="mobileNumber"
+                      placeholder="Enter Mobile Number"
+                    />
+
+
+
+
+                     <mat-error *ngIf="accountForm.get('mobileNumber')?.touched && accountForm.get('mobileNumber')?.invalid">
+      Mobile Number is required.
+    </mat-error>
+ <mat-error *ngIf="accountForm.get('mobileNumber')?.hasError('pattern') && accountForm.get('mobileNumber')?.touched">
+       Invalid Mobile Number !
+      </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-3">
+              <button
+                mat-raised-button
+                color="primary"
+                type="submit"
+                [disabled]="accountForm.invalid"
+              >
+                Submit
+              </button>
+            </div>
+
+            <div *ngIf="successMessage" class="alert alert-success mt-3">
+              {{ successMessage }}
+            </div>
+            <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+              {{ errorMessage }}
+            </div>
+          </form>
+        </mat-card>
+      </section>
+
+      <!-- UPDATE ACCOUNT -->
+      <section *ngIf="activeSection === 'update'">
+        <mat-card class="p-4 shadow icici-card">
+          <h5 class="text-icici mb-3">Update Account</h5>
+          <form [formGroup]="updateForm" (ngSubmit)="onUpdate()">
+            <mat-form-field class="w-100 mb-3">
+              <mat-label>Account Number</mat-label>
+              <input matInput formControlName="accountNumber" />
+
+               <mat-error *ngIf="updateForm.get('accountNumber')?.touched && updateForm.get('accountNumber')?.invalid">
+      Account Number is required.
+    </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="w-100 mb-3">
+              <mat-label>New PAN Card</mat-label>
+              <input matInput formControlName="panCard" />
+
+                 <mat-error *ngIf="updateForm.get('panCard')?.touched && updateForm.get('panCard')?.invalid">
+     Pan card Number is required.
+    </mat-error>
+            </mat-form-field>
+
+            <button mat-raised-button color="accent" type="submit">
+              Update
+            </button>
+          </form>
+        </mat-card>
+      </section>
+
+      <!-- GET ACCOUNT -->
+      <section *ngIf="activeSection === 'get'">
+        <mat-card class="p-4 shadow icici-card">
+          <h5 class="text-icici mb-3">Get Account</h5>
+          <form [formGroup]="getForm" (ngSubmit)="onSearch()">
+            <mat-form-field class="w-100 mb-3">
+              <mat-label>Account Number</mat-label>
+              <input matInput formControlName="accountNumber" />
+
+              
+                 <mat-error *ngIf="getForm.get('accountNumber')?.touched && getForm.get('accountNumber')?.invalid">
+    Account Number is required.
+    </mat-error>
+            </mat-form-field>
+            <button mat-raised-button color="primary" type="submit">
+              Search
+            </button>
+          </form>
+
+          <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+            {{ errorMessage }}
+          </div>
+
+          <mat-card
+            *ngIf="accountDetails"
+            class="mt-4 p-3 icici-card shadow-sm"
+          >
+            <h6 class="text-icici mb-3">Account Details</h6>
+
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <strong>Account Number:</strong> {{ accountDetails.accountNumber }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <strong>Account Type:</strong> {{ accountDetails.accountType }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <strong>Balance:</strong> ₹{{ accountDetails.balance }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <strong>Account Status:</strong> {{ accountDetails.accountStatus }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <strong>PAN Card:</strong> {{ accountDetails.panCard }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <strong>Aadhaar Number:</strong> {{ accountDetails.adharCard }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <strong>Customer Mobile Number:</strong>
+                {{ accountDetails.customerDto?.mobileNumber }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <strong>Date of Birth:</strong>
+                {{ accountDetails.birthDate | date: "dd-MM-yyyy" }}
+              </div>
+            </div>
+          </mat-card>
+        </mat-card>
+      </section>
+
+      <!-- DELETE ACCOUNT -->
+      <section *ngIf="activeSection === 'delete'">
+        <mat-card class="p-4 shadow icici-card">
+          <h5 class="text-danger mb-3">Delete Account</h5>
+          <form [formGroup]="deleteForm" (ngSubmit)="onDelete()">
+            <mat-form-field class="w-100 mb-3">
+              <mat-label>Account Number</mat-label>
+              <input matInput formControlName="accountNumber" />
+              
+                 <mat-error *ngIf="deleteForm.get('accountNumber')?.touched && deleteForm.get('accountNumber')?.invalid">
+     Account Number is required.
+    </mat-error>
+            </mat-form-field>
+            <button mat-raised-button color="warn" type="submit">
+              Delete
+            </button>
+          </form>
+        </mat-card>
+      </section>
+    </main>
+  </div>
+</div>

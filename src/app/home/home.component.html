@@ -1,0 +1,301 @@
+<!-- 
+
+<h1>Elasticsearch Search</h1>
+           <input [(ngModel)]="query" placeholder="Search..." />
+           <button (click)="onSearch()">Search</button>
+           <ul>
+  <div *ngIf="results && results.length > 0">
+  <div *ngFor="let item of results">
+    <p><strong>Name:</strong> {{ item._source['First Name'] }} {{ item._source['Last Name'] }}</p>
+    <p><strong>Country:</strong> {{ item._source.Country }}</p>
+    <hr />
+  </div>
+</div>
+<div *ngIf="results && results.length === 0">
+  <p>No results found.</p>
+</div>
+
+
+           </ul> -->
+
+
+
+
+
+<nav class="navbar navbar-expand-lg icici-navbar px-4">
+  <a class="navbar-brand" routerLink="/">
+    <img src="Images/logo3.png" alt="ICICI Bank" width="100" height="60" />
+  </a>
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-toggle="collapse"
+    data-target="#navbarNav"
+    aria-controls="navbarNav"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/login">Login</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/register_customer">Register</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/LoanCalculator">EMI Calculator</a>
+      </li>
+        <!-- <li class="nav-item">
+        <a class="nav-link" routerLink="/checkFunction">EMI Calculator</a>
+      </li> -->
+    </ul>
+  </div>
+</nav>
+
+
+<mat-card class="icici-marquee-card">
+  <div class="icici-marquee-text">
+    Welcome to E-Banking – Empowering your financial future with security, service, and speed.
+  </div>
+</mat-card>
+
+
+
+
+<marquee scrollamount="30">
+
+
+
+  <img class="img-responsive" src="Images/home5.png" alt="" style="width: 1140px;height: 350px;"> 
+  <!-- <img class="img-responsive" src="Images/download.png" alt="" style="width: 1140px;height: 350px;">  -->
+  <img class="img-responsive" src="Images/home6.png" alt="" style="width: 1140px;height: 350px;"> 
+    <img class="img-responsive" src="Images/home7.png" alt="" style="width: 1140px;height: 350px;"> 
+     <img class="img-responsive" src="Images/home6.png" alt="" style="width: 1140px;height: 350px;"> 
+  <!-- <img class="img-responsive" src="Images/Home3.png" alt="" style="width: 1140px;height: 350px;">  -->
+</marquee>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="container mt-4">
+  <h4 class="text-icici mb-3">Quick Access</h4>
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let card of quickAccessCards">
+      <mat-card class="shadow-sm h-100 border-icici">
+        <mat-card-header>
+          <mat-icon color="primary">{{ card.icon }}</mat-icon>
+          <mat-card-title class="ms-2">{{ card.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ card.description }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+<button mat-button color="primary" (click)="goTo(card.route)">Go</button>
+
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="container mt-5">
+  <h4 class="text-icici mb-3">Customer Support</h4>
+  <ul class="list-group">
+    <li class="list-group-item d-flex justify-content-between">
+      <strong>Toll-Free Number:</strong> <span>1800 123 4567</span>
+    </li>
+    <li class="list-group-item d-flex justify-content-between">
+      <strong>Live Chat:</strong> <a href="#">Start Chat</a>
+    </li>
+    <li class="list-group-item d-flex justify-content-between">
+      <strong>FAQs:</strong> <a href="#">Visit FAQ</a>
+    </li>
+    <li class="list-group-item d-flex justify-content-between">
+      <strong>Grievance Redressal:</strong> <a href="#">Submit Issue</a>
+    </li>
+  </ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="container mt-5">
+  <h4 class="text-icici mb-3">Promotional Offers</h4>
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let offer of offers">
+      <mat-card class="border-icici shadow-sm">
+        <mat-card-title>{{ offer.title }}</mat-card-title>
+        <mat-card-content>
+          <p>{{ offer.desc }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<footer class="bg-icici text-white mt-5 py-4">
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-md-4">
+        <p><a href="#" class="text-white">Terms & Conditions</a></p>
+        <p><a href="#" class="text-white">Privacy Policy</a></p>
+      </div>
+      <div class="col-md-4">
+        <p><a href="#" class="text-white">Sitemap</a></p>
+        <p><a href="#" class="text-white">Help & Support</a></p>
+      </div>
+      <div class="col-md-4">
+        <p>Follow us:</p>
+        <i class="bi bi-facebook me-2"></i>
+        <i class="bi bi-twitter me-2"></i>
+        <i class="bi bi-instagram"></i>
+      </div>
+    </div>
+    <p class="mt-3 mb-0">© E-Bank 2025</p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <mat-toolbar>
+  <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>My App</span>
+  <span class="example-spacer"></span>
+  <button matIconButton class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+    <mat-icon>favorite</mat-icon>
+  </button>
+  <button matIconButton class="example-icon" aria-label="Example icon-button with share icon">
+    <mat-icon>share</mat-icon>
+  </button>
+</mat-toolbar> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <router-outlet></router-outlet> -->
+
+
+
+
+
+
+
+<!-- Uplaod Json file -->
+<!-- 
+<div class="container mt-4">
+  <h2>Upload JSON File</h2>
+
+  <input type="file" (change)="onFileSelected($event)" accept=".json" />
+
+  <button
+    class="btn btn-primary mt-3"
+    [disabled]="!selectedFile || loading"
+    (click)="uploadFile()"
+  >
+    Upload
+  </button>
+
+  <div *ngIf="loading" class="mt-3">Uploading...</div>
+
+  <div *ngIf="response" class="mt-3">
+    <h4>Response from Server:</h4>
+    <pre>{{ response | json }}</pre>
+  </div>
+
+  <div *ngIf="error" class="mt-3 text-danger">
+    <h4>Error:</h4>
+    <p>{{ error }}</p>
+  </div>
+</div>
+
+
+
+
+<div style="margin: 20px;">
+  <h3>Upload PDF and Download Excel</h3>
+
+
+  <input type="file" (change)="onFileSelected($event)" accept=".pdf" />
+
+  <br /><br />
+
+  
+  <button 
+    [disabled]="!selectedFile" 
+    (click)="uploadAndDownload()"
+    style="padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer;">
+    Download Excel
+  </button>
+</div>
+ -->
+
+

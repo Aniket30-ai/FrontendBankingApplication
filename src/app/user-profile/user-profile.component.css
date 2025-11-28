@@ -1,0 +1,134 @@
+.icici-card {
+  border-left: 6px solid #ff6f00; /* ICICI orange color */
+  background-color: #ffffff;
+}
+
+.text-icici {
+  color: #ff6f00; /* ICICI orange */
+  font-weight: 600;
+}
+
+.icici-sidebar .mat-list-item {
+  cursor: pointer;
+  font-weight: 500;
+  color: #555;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.icici-sidebar .mat-list-item.active,
+.icici-sidebar .mat-list-item:hover {
+  background-color: #ff6f00;
+  color: white;
+}
+
+.sidebar {
+
+    position:relative;
+
+    top: 0px;
+
+    bottom: 0px;
+
+    left: 0px;
+
+    z-index: 2;
+
+    width: 260px;
+
+    box-shadow: rgba(0, 0, 0, 0.56) 0px 16px 38px -12px, rgba(0, 0, 0, 0.12) 0px 4px 25px 0px, rgba(0, 0, 0, 0.2) 0px 8px 10px -5px;
+
+    background: rgb(255, 255, 255);
+
+}
+ 
+.bank-details-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap; /* ensures responsiveness */
+}
+
+.bank-info {
+  flex: 1 1 60%;
+}
+
+.qr-code-section {
+  flex: 1 1 30%;
+  text-align: center;
+}
+
+.qr-image {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.download-btn {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background-color: #0056b3;
+}
+
+.icici-card {
+  padding: 20px;
+  border-left: 4px solid #f37021;
+  background: #fff7f2;
+}
+
+.no-bank-container {
+  text-align: center;
+}
+
+.warn-icon {
+  font-size: 40px;
+  color: #f37021;
+  margin-bottom: 10px;
+}
+
+.account-type-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 15px auto;
+  gap: 10px;
+}
+
+.icici-btn {
+  background-color: #f37021 !important;
+  color: #fff !important;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.icici-btn:hover {
+  background-color: #d65e1c !important;
+}
+
+
+
+
+/* Smaller title font */
+.swal-title-small {
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Reduce popup height by controlling padding */
+.swal-popup-small {
+  padding: 1rem; /* less padding than default */
+}

@@ -1,0 +1,146 @@
+<div class="container mt-4 p-4 bill-payment-card bg-light rounded shadow-sm">
+  <!-- <h2 class="mb-4 text-danger">Bill Payments</h2> -->
+
+  <div class="d-flex">
+    <!-- Sidebar nav -->
+<mat-nav-list class="bill-type-nav flex-shrink-0">
+  <mat-list-item 
+    *ngFor="let type of billTypes" 
+    (click)="selectBillTypeByName(type)" 
+    [class.active]="selectedBillType === type" 
+    style="cursor:pointer;"
+  >
+    <mat-icon class="me-2">{{ billTypeIcons[type] }}</mat-icon>
+    {{ type }}
+  </mat-list-item>
+</mat-nav-list>
+
+    <!-- Content: Forms -->
+    <div class="form-section flex-grow-1 ms-4">
+      <!-- MOBILE -->
+      <form *ngIf="selectedBillType === 'Mobile'" [formGroup]="mobileForm" (ngSubmit)="submit()" class="bill-form">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Mobile Number</mat-label>
+          <input matInput formControlName="mobileNumber" placeholder="Enter mobile number" />
+
+
+            <mat-error *ngIf="mobileForm.get('mobileNumber')?.invalid && mobileForm.get('mobileNumber')?.touched">
+        Must be a valid 10-digit number.
+      </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Operator</mat-label>
+          <mat-select formControlName="operator">
+            <mat-option value="Airtel">Airtel</mat-option>
+            <mat-option value="Jio">Jio</mat-option>
+            <mat-option value="Vi">Vi</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+
+        <mat-form-field appearance="fill" class="w-100" *ngIf="availablePlans.length > 0">
+  <mat-label>Select Plan</mat-label>
+  <mat-select (selectionChange)="onPlanSelected($event.value)">
+    <mat-option *ngFor="let plan of availablePlans" [value]="plan.amount">
+      <img 
+        *ngIf="currentOperator" 
+        [src]="operatorLogos[currentOperator]" 
+        alt="{{currentOperator}} logo" 
+        width="24" height="24" 
+        style="vertical-align: middle; margin-right: 8px;"
+      />
+      {{ plan.name }} - ₹{{ plan.amount }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Amount</mat-label>
+          <input matInput type="number" formControlName="amount" placeholder="Enter amount" />
+        </mat-form-field>
+
+        <button mat-raised-button color="warn" type="submit"  (click)="mobileRecharge()"
+    [disabled]="mobileForm.invalid" >Pay Mobile Bill</button>
+      </form>
+
+      <!-- ELECTRICITY -->
+      <form *ngIf="selectedBillType === 'Electricity'" [formGroup]="electricityForm" (ngSubmit)="submit()" class="bill-form">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Consumer Number</mat-label>
+          <input matInput formControlName="consumerNumber" placeholder="Enter consumer number" />
+       
+       <mat-error *ngIf="electricityForm.get('consumerNumber')?.invalid && electricityForm.get('consumerNumber')?.touched">
+        Must be a valid 10-digit number.
+      </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Provider</mat-label>
+          <mat-select formControlName="provider">
+            <mat-option value="Adani">Adani</mat-option>
+            <mat-option value="Tata Power">Tata Power</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Amount</mat-label>
+          <input matInput type="number" formControlName="amount" placeholder="Enter amount" />
+        </mat-form-field>
+
+        <!-- <button mat-raised-button color="warn" type="submit">Pay Electricity Bill</button> -->
+           <button mat-raised-button color="warn" type="submit"  (click)="electricityBill()"
+    [disabled]="electricityForm.invalid" >Pay Electricity Bill</button>
+      <!-- </form> -->
+      </form>
+
+      <!-- DTH -->
+      <form *ngIf="selectedBillType === 'DTH'" [formGroup]="dthForm" (ngSubmit)="submit()" class="bill-form">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Subscriber ID</mat-label>
+          <input matInput formControlName="subscriberId" placeholder="Enter Subscriber ID" />
+            <mat-error *ngIf="dthForm.get('subscriberId')?.invalid && dthForm.get('subscriberId')?.touched">
+        Must be a valid 10-digit number.
+      </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Provider</mat-label>
+          <mat-select formControlName="provider">
+            <mat-option value="Tata Sky">Tata Sky</mat-option>
+            <mat-option value="Dish TV">Dish TV</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+
+
+          <mat-form-field appearance="fill" class="w-100" *ngIf="availablePlans.length > 0">
+  <mat-label>Select Plan</mat-label>
+  <mat-select (selectionChange)="onPlanSelectedDth($event.value)">
+    <mat-option *ngFor="let plan of availablePlans" [value]="plan.amount">
+      <img 
+        *ngIf="currentOperator" 
+        [src]="DthOperatorLogos[currentOperator]" 
+        alt="{{currentOperator}} logo" 
+        width="24" height="24" 
+        style="vertical-align: middle; margin-right: 8px;"
+      />
+      {{ plan.name }} - ₹{{ plan.amount }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Amount</mat-label>
+          <input matInput type="number" formControlName="amount" placeholder="Enter amount" />
+        </mat-form-field>
+
+        <!-- <button mat-raised-button color="warn" type="submit">Pay DTH Bill</button> -->
+          <button mat-raised-button color="warn" type="submit"  (click)="dthRecharge()"
+    [disabled]="dthForm.invalid" >Pay DTH Bill</button>
+      </form>
+    </div>
+  </div>
+</div>
